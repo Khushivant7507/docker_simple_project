@@ -1,0 +1,58 @@
+version: '3.9'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "4000:8000"
+    networks:
+      - munna_net
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5000:3000"
+    environment:
+      - BACKEND_URL=http://backend:8000/api
+    depends_on:
+      - backend
+    networks:
+      - munna_net
+
+networks:
+  munna_net:
+    driver: bridge
+
+
+
+# version: '3.9'
+
+# services:
+#   backend:
+#     build: backend
+#     hostname: backend-host
+    
+#     ports:
+#       - "4000:8000"
+#     networks:
+#       - munna_net
+  
+#   frontend:
+#     build: frontend
+#     hostname: frontend-host
+    
+#     ports:
+#       - "5000:3000"
+#     networks:
+#       - munna_net
+#     environment:
+#       - BACKEND_URL=http://backend:8000/api
+#     depends_on:
+#       - backend
+
+# networks:
+#   munna_net:
+#     driver: bridge
+
+
+

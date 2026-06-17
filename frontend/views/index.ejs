@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Data</title>
+</head>
+<body>
+
+    <h1>Data from Backend API</h1>
+
+    <% if (response) { %>
+        <pre>
+<%= JSON.stringify(response, null, 2) %>
+        </pre>
+    <% } else { %>
+        <p>No data received from backend</p>
+    <% } %>
+
+</body>
+</html>
